@@ -94,6 +94,7 @@
        It is as wide as possible, but never taller than the screen.
        A sheet with more content than fits scrolls inside the box; the title block stays at the bottom. */
     main {
+      position: relative;   /* lets the Home button sit in its top right corner */
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -105,6 +106,17 @@
       width: min(100%, calc((100vh - 48px) * 16 / 9));
       align-self: start;
     }
+    /* Home button: top right corner of every sheet, back to the course home page */
+    .home-btn {
+      position: absolute; top: 14px; right: 20px; z-index: 5;
+      width: 40px; height: 40px; display: grid; place-items: center;
+      background: var(--surface); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 8px;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .home-btn:hover, .home-btn:focus-visible { color: var(--blue-light); border-color: var(--blue); background: var(--blue-soft); }
+    .home-btn svg { width: 22px; height: 22px; display: block; }
+    .page > h2:first-of-type, .page > div:first-child > h2:first-of-type { padding-right: 44px; }   /* long titles wrap before the button */
     .page { display: none; padding: 32px 36px 28px; flex: 1; min-height: 0; overflow-y: auto; }
     .page.on { display: block; }
 
@@ -831,6 +843,10 @@
 
   <!-- ===== MAIN AREA ===== -->
   <main>
+    <!-- Home button, shared by every sheet -->
+    <a class="home-btn" href="index.html" aria-label="Home: all days" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 3.5 L21 11"/><path d="M5.5 9.5 V20 H18.5 V9.5"/><path d="M10 20 V14 H14 V20"/></svg>
+    </a>
 
     <!-- =====================================================
          D01 · WHAT IS AI?  One sheet per topic, like the reference.

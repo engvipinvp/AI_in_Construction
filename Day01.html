@@ -117,6 +117,7 @@
     .home-btn:hover, .home-btn:focus-visible { color: var(--blue-light); border-color: var(--blue); background: var(--blue-soft); }
     .home-btn svg { width: 22px; height: 22px; display: block; }
     .page > h2:first-of-type, .page > div:first-child > h2:first-of-type { padding-right: 44px; }   /* long titles wrap before the button */
+    .page:focus-visible { outline: none; }   /* no blue frame round a whole sheet on small screens */
     .page { display: none; padding: 32px 36px 28px; flex: 1; min-height: 0; overflow-y: auto; }
     .page.on { display: block; }
 
@@ -136,17 +137,17 @@
 
     /* Index sheet: a grid of cards, one per sheet (same layout as the reference home page) */
     .sheet-cards {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
       border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 16px;
     }
     .sheet-card {
-      display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; min-height: 110px;
+      display: flex; flex-direction: column; gap: 4px; padding: 10px 7px 10px 9px; min-height: 110px;
       border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
       text-decoration: none; color: var(--text); transition: background .2s;
     }
     .sheet-card:hover { background: var(--blue-soft); }
     .sheet-card .no { font-family: var(--mono); font-size: 14px; color: var(--text-muted); }
-    .sheet-card b { font-size: 19px; line-height: 1.1; }
+    .sheet-card b { font-size: 17.5px; line-height: 1.12; letter-spacing: -.01em; }
     .sheet-card span { color: var(--text-muted); font-size: 15px; line-height: 1.3; }
     .sheet-card .sec { margin-top: auto; font-size: 14px; color: var(--blue-light); font-weight: 600; }
 
@@ -716,7 +717,25 @@
     @keyframes ttBlink { 50% { opacity: 0; } }
     #ttStatus { font-size: 18px; margin-top: 16px; }
     .tt-end { font-size: 19px; margin: 12px 0 0; max-width: none; }
-    /* AI agent loop (D01-32): step text left, loop drawing right */
+    /* A sentence through the layers (D01-27): drawing left, controls and comparison right */
+    .jl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 22px; align-items: start; margin-top: 10px; }
+    .jl-draw { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; overflow-x: auto; }
+    .jl-draw svg { display: block; width: 100%; min-width: 760px; font-family: inherit; }
+    .jl-draw text { fill: var(--text); font-size: 17px; dominant-baseline: central; }
+    .jl-draw .hd { font-weight: 600; } .jl-draw .sm { font-size: 14px; fill: var(--text-muted); }
+    .jl-draw .on { fill: var(--blue-light); }
+    .jl-tok { cursor: pointer; } .jl-tok:focus-visible { outline: 2px solid var(--blue-light); }
+    .jl-side { display: grid; gap: 10px; }
+    .jl-side .row { gap: 8px; } .jl-side .btn { font-size: 16px; padding: 7px 13px; }
+    .jl-side .answer { margin: 0; font-size: 17px; line-height: 1.4; min-height: 122px; }
+    .jl-job { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.4; color: var(--text-muted); transition: border-color .2s, background .2s; }
+    .jl-job b { display: block; font-size: 18px; color: var(--text); }
+    .jl-job.on { border-color: var(--blue); background: var(--blue-soft); color: var(--text); }
+    .jl-job.on b { color: var(--blue-light); }
+    #d01-27 .jl-line { margin: 12px 0 0; font-size: 19px; max-width: none; padding: 10px 16px; }
+    #d01-27 .note { margin-top: 10px; max-width: none; }
+
+    /* AI agent loop (D01-33): step text left, loop drawing right */
     .ag-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; margin-top: 18px; }
     #agLoop { width: 100%; height: auto; max-height: 330px; display: block; }
     #agLoop .ag-arc { fill: none; stroke: #3A3A4E; stroke-width: 4; marker-end: url(#agArrow); transition: stroke .3s; }
@@ -768,7 +787,7 @@
       .tp-layout { grid-template-columns: minmax(0, 1fr); }
       .tp-bar { grid-template-columns: 90px 1fr 48px; font-size: 15px; gap: 6px; }
       .tp-bar .tag, .tp-bar .n { display: none; }
-      .tt-layout { grid-template-columns: minmax(0, 1fr); }
+      .tt-layout, .jl-layout { grid-template-columns: minmax(0, 1fr); }
       .tt-table { font-size: 15px; }
       .tt-table td { white-space: pre-wrap; padding: 6px 8px; }
       .tt-table td:last-child { width: auto; }
@@ -831,13 +850,14 @@
       <li><a href="#d01-24" data-page="d01-24"><span class="no">D01-24</span><span>Attention</span></a></li>
       <li><a href="#d01-25" data-page="d01-25"><span class="no">D01-25</span><span>Try it: attention</span></a></li>
       <li><a href="#d01-26" data-page="d01-26"><span class="no">D01-26</span><span>Try it: attention in 3D</span></a></li>
-      <li><a href="#d01-27" data-page="d01-27"><span class="no">D01-27</span><span>Context</span></a></li>
-      <li><a href="#d01-28" data-page="d01-28"><span class="no">D01-28</span><span>Try it: fill the bucket</span></a></li>
-      <li><a href="#d01-29" data-page="d01-29"><span class="no">D01-29</span><span>MCP</span></a></li>
-      <li><a href="#d01-30" data-page="d01-30"><span class="no">D01-30</span><span>Step through: Revit</span></a></li>
-      <li><a href="#d01-31" data-page="d01-31"><span class="no">D01-31</span><span>Skills</span></a></li>
-      <li><a href="#d01-32" data-page="d01-32"><span class="no">D01-32</span><span>AI agents</span></a></li>
-      <li><a href="#d01-33" data-page="d01-33"><span class="no">D01-33</span><span>Recap</span></a></li>
+      <li><a href="#d01-27" data-page="d01-27"><span class="no">D01-27</span><span>Try it: full journey</span></a></li>
+      <li><a href="#d01-28" data-page="d01-28"><span class="no">D01-28</span><span>Context</span></a></li>
+      <li><a href="#d01-29" data-page="d01-29"><span class="no">D01-29</span><span>Try it: fill the bucket</span></a></li>
+      <li><a href="#d01-30" data-page="d01-30"><span class="no">D01-30</span><span>MCP</span></a></li>
+      <li><a href="#d01-31" data-page="d01-31"><span class="no">D01-31</span><span>Step through: Revit</span></a></li>
+      <li><a href="#d01-32" data-page="d01-32"><span class="no">D01-32</span><span>Skills</span></a></li>
+      <li><a href="#d01-33" data-page="d01-33"><span class="no">D01-33</span><span>AI agents</span></a></li>
+      <li><a href="#d01-34" data-page="d01-34"><span class="no">D01-34</span><span>Recap</span></a></li>
     </ol>
   </nav>
 
@@ -883,13 +903,14 @@
         <a class="sheet-card" href="#d01-24"><span class="no">D01-24</span><b>Attention</b><span>How the AI decides which words matter most.</span><span class="sec">How an LLM works</span></a>
         <a class="sheet-card" href="#d01-25"><span class="no">D01-25</span><b>Try it: attention</b><span>Click a word and see where the AI looks.</span><span class="sec">How an LLM works</span></a>
         <a class="sheet-card" href="#d01-26"><span class="no">D01-26</span><b>Try it: attention in 3D</b><span>Watch attention move the meaning of “it”.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-27"><span class="no">D01-27</span><b>Context</b><span>The AI's working memory for one chat.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-28"><span class="no">D01-28</span><b>Try it: fill the bucket</b><span>The bucket that spills when a chat gets too long.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-29"><span class="no">D01-29</span><b>MCP</b><span>The universal plug into Revit and other tools.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-30"><span class="no">D01-30</span><b>Step through: Revit</b><span>Watch the AI check a Revit model.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-31"><span class="no">D01-31</span><b>Skills</b><span>Teach the AI how your office does a job.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-32"><span class="no">D01-32</span><b>AI agents</b><span>An AI that does the whole task in a loop.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-33"><span class="no">D01-33</span><b>Recap</b><span>Sixteen words to remember.</span><span class="sec">Recap</span></a>
+        <a class="sheet-card" href="#d01-27"><span class="no">D01-27</span><b>Try it: through the layers</b><span>Follow a sentence, layer by layer.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-28"><span class="no">D01-28</span><b>Context</b><span>The AI's working memory for one chat.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-29"><span class="no">D01-29</span><b>Try it: fill the bucket</b><span>The bucket that spills when a chat gets too long.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-30"><span class="no">D01-30</span><b>MCP</b><span>The universal plug into Revit and other tools.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-31"><span class="no">D01-31</span><b>Step through: Revit</b><span>Watch the AI check a Revit model.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-32"><span class="no">D01-32</span><b>Skills</b><span>Teach the AI how your office does a job.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-33"><span class="no">D01-33</span><b>AI agents</b><span>An AI that does the whole task in a loop.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-34"><span class="no">D01-34</span><b>Recap</b><span>Sixteen words to remember.</span><span class="sec">Recap</span></a>
       </div>
     </section>
 
@@ -1715,8 +1736,32 @@
       </div>
     </section>
 
-    <!-- ----- D01-27: CONTEXT ----- -->
-    <section class="page" id="d01-27" data-no="D01-27" aria-label="What is context?">
+    <!-- ----- D01-27: TRY IT, A SENTENCE THROUGH THE LAYERS ----- -->
+    <section class="page" id="d01-27" data-no="D01-27" aria-label="Try it: a sentence through the layers">
+      <div>
+        <h2>Try it: a sentence <span class="gradient-text">through the layers</span></h2>
+        <p class="muted" style="margin:0;max-width:none">You ask <b>“How are you?”</b> Every token goes through every layer, and <b>one new token</b> comes out. Then it all runs again. Click any token to see where it looks back.</p>
+        <div class="jl-layout">
+          <div class="jl-draw"><svg id="jlSvg" viewBox="0 0 1120 440" role="group" aria-label="Tokens on the left pass through layer 1, layer 2 and many more layers to the next token on the right"></svg></div>
+          <div class="jl-side">
+            <div class="row">
+              <button class="btn" id="jlBack" type="button">Back</button>
+              <button class="btn primary" id="jlNext" type="button">Next step</button>
+              <button class="btn" id="jlToken" type="button">Next token</button>
+              <button class="btn" id="jlReset" type="button">Start again</button>
+            </div>
+            <div class="answer" id="jlStatus" aria-live="polite"></div>
+            <div class="jl-job" id="jlMeet"><b>Attention = the coordination meeting</b>Everyone hears what matters from the others.</div>
+            <div class="jl-job" id="jlDesk"><b>Nodes = back at your own desk</b>Each person works alone with what they heard.</div>
+          </div>
+        </div>
+        <p class="answer jl-line"><b>In one line:</b> attention gathers the information, the nodes process it, and every layer repeats both.</p>
+        <p class="note">Simplified: the numbers, line thicknesses and % are made up. A real model has dozens of layers and thousands of numbers per token.</p>
+      </div>
+    </section>
+
+    <!-- ----- D01-28: CONTEXT ----- -->
+    <section class="page" id="d01-28" data-no="D01-28" aria-label="What is context?">
       <div>
         <h2>What is <span class="gradient-text">context</span>?</h2>
         <p class="definition"><b>Context</b>: everything the AI can see at once in one chat: your messages, its replies, and any files you attach. The <b>context window</b> is the limit on how much that can be, measured in tokens. Think of it as the AI's <b>working memory</b>, or its desk.</p>
@@ -1731,8 +1776,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-28: TRY IT, FILL THE BUCKET ----- -->
-    <section class="page" id="d01-28" data-no="D01-28" aria-label="Try it: fill the bucket">
+    <!-- ----- D01-29: TRY IT, FILL THE BUCKET ----- -->
+    <section class="page" id="d01-29" data-no="D01-29" aria-label="Try it: fill the bucket">
       <div>
         <h2>Try it: fill the <span class="gradient-text">bucket</span></h2>
         <p class="muted" style="margin:0 0 10px">The chat starts with one important fact at the bottom of the bucket. Pour in messages and files, then ask the AI about that fact.</p>
@@ -1758,8 +1803,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-29: MCP ----- -->
-    <section class="page" id="d01-29" data-no="D01-29" aria-label="What is MCP?">
+    <!-- ----- D01-30: MCP ----- -->
+    <section class="page" id="d01-30" data-no="D01-30" aria-label="What is MCP?">
       <div>
         <h2>What is <span class="gradient-text">MCP</span>?</h2>
         <p class="definition"><b>MCP (Model Context Protocol)</b>: a common standard that lets an AI <b>connect to other software</b>, such as Revit, Excel or your project files. Think of it as a <b>universal plug</b>: without it the AI can only talk; with it, the AI can look things up and do work inside your tools.</p>
@@ -1774,8 +1819,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-30: STEP THROUGH, THE AI CHECKS REVIT ----- -->
-    <section class="page" id="d01-30" data-no="D01-30" aria-label="Step through: the AI checks a Revit model">
+    <!-- ----- D01-31: STEP THROUGH, THE AI CHECKS REVIT ----- -->
+    <section class="page" id="d01-31" data-no="D01-31" aria-label="Step through: the AI checks a Revit model">
       <div>
         <h2>Step through: the AI checks a <span class="gradient-text">Revit model</span></h2>
         <div class="journey mcp">
@@ -1814,8 +1859,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-31: SKILLS ----- -->
-    <section class="page" id="d01-31" data-no="D01-31" aria-label="What is a skill?">
+    <!-- ----- D01-32: SKILLS ----- -->
+    <section class="page" id="d01-32" data-no="D01-32" aria-label="What is a skill?">
       <div>
         <h2>What is a <span class="gradient-text">skill</span>?</h2>
         <p class="definition"><b>Skill</b>: a saved “how we do this” guide for the AI. It holds written instructions for one kind of job, plus any templates or examples, and the AI <b>reads it when a task needs it</b>. You write it once; the AI follows it every time.</p>
@@ -1831,8 +1876,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-32: AI AGENTS AND AGENTIC WORKFLOWS ----- -->
-    <section class="page" id="d01-32" data-no="D01-32" aria-label="What is an AI agent?">
+    <!-- ----- D01-33: AI AGENTS AND AGENTIC WORKFLOWS ----- -->
+    <section class="page" id="d01-33" data-no="D01-33" aria-label="What is an AI agent?">
       <div>
         <h2>What is an AI <span class="gradient-text">agent</span>?</h2>
         <p class="definition"><b>AI agent</b>: an AI that doesn’t just answer, it <b>does a task for you</b>. It plans the steps, uses tools, checks the result and keeps going until the job is done. <b>Agentic workflow</b>: that way of working, a loop of <b>plan → act → check → repeat</b>, where the AI decides the next step itself. In a normal chat, <i>you</i> do each step.</p>
@@ -1868,8 +1913,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-33: RECAP ----- -->
-    <section class="page" id="d01-33" data-no="D01-33" aria-label="Recap">
+    <!-- ----- D01-34: RECAP ----- -->
+    <section class="page" id="d01-34" data-no="D01-34" aria-label="Recap">
       <div>
         <p class="section-no">RECAP</p>
         <h2>Sixteen words to <span class="gradient-text">remember</span></h2>
@@ -3383,7 +3428,122 @@ function dcDraw() {
   byId("dcBack").disabled = dcStep === 0;
   byId("dcNext").disabled = dcStep === DC_STEPS.length - 1;
 }
-/* ---------- D01-32: AI agent loop ----------
+/* ---------- D01-27: a sentence through the layers ----------
+   Uses the same answer as the "one token at a time" sheet (TT_TOKENS).
+   JL_CHANCES: the made-up top three choices for each new token. */
+const JL_QUESTION = ["How", "are", "you", "?"];
+const JL_CHANCES = [
+  [["I", 62], ["Good", 21], ["Fine", 9]],
+  [["am", 71], ["feel", 12], ["was", 3]],
+  [["well", 48], ["fine", 31], ["good", 16]],
+  [[".", 66], [",", 24], ["!", 7]],
+  [["How", 58], ["Thank", 23], ["[end]", 12]],
+  [["are", 88], ["about", 8], ["is", 2]],
+  [["you", 94], ["things", 3], ["we", 1]],
+  [["?", 91], ["today", 7], ["doing", 1]],
+  [["[end]", 89], ["I", 5], ["Let", 2]]
+];
+const JL_LAST = 7;                       // the last step: the chances
+const jl = { n: 0, step: 0, pick: -1 };  // n = answer tokens so far, pick = clicked token (-1 = the newest)
+const jlTokens = () => JL_QUESTION.concat(TT_TOKENS.slice(0, jl.n).map(w => w.trim()));
+/* a made-up number from 0 to 1 that is always the same for the same words */
+const jlRand = key => { let h = 7; for (const c of key) { h = Math.imul(h ^ c.charCodeAt(0), 2654435761); h ^= h >>> 15; } h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) % 1000 / 1000; };
+function jlDraw() {
+  const T = jlTokens(), last = T.length - 1, f = jl.pick < 0 ? last : jl.pick, s = jl.step;
+  const y = i => 72 + i * 32;
+  const text = (x, yy, str, cls, anchor) => `<text x="${x}" y="${yy}" class="${cls || ""}" text-anchor="${anchor || "middle"}">${str}</text>`;
+  const line = (x1, y1, x2, y2, w, on) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? "#60A5FA" : "#4A5162"}" stroke-width="${w}" opacity="${on ? .9 : .6}"/>`;
+  const col = i => i === f ? "#60A5FA" : i < JL_QUESTION.length ? "#7C8597" : "#3B82F6";
+  let o = text(48, 20, "Token", "hd") + text(184, 20, "Numbers", "hd" + (s === 1 ? " on" : "")) + text(184, 42, "embedding", "sm");
+  // boxes for the layers
+  [[280, 220, "Layer 1", s === 2 || s === 3], [545, 220, "Layer 2", s === 4 || s === 5], [840, 96, "Last layer", s === 6]].forEach(b => {
+    o += `<rect x="${b[0]}" y="4" width="${b[1]}" height="432" rx="10" fill="#14141C" stroke="${b[3] ? "#3B82F6" : "#262633"}" stroke-width="${b[3] ? 2 : 1}"/>` + text(b[0] + b[1] / 2, 20, b[2], "hd" + (b[3] ? " on" : ""));
+  });
+  o += text(318, 42, "Attention", "sm" + (s === 2 ? " on" : "")) + text(445, 42, "Nodes", "sm" + (s === 3 ? " on" : ""));
+  o += text(583, 42, "Attention", "sm" + (s === 4 ? " on" : "")) + text(710, 42, "Nodes", "sm" + (s === 5 ? " on" : ""));
+  o += text(888, 42, "both", "sm" + (s === 6 ? " on" : "")) + text(802, 20, "…", "hd") + text(802, 42, "more", "sm");
+  o += text(1036, 20, "Next token", "hd" + (s === JL_LAST ? " on" : ""));
+  // attention: a token gets lines from itself and every earlier token
+  const look = (x1, x2, layer) => {
+    let r = "";
+    T.forEach((w, i) => { if (i !== f) r += line(x1, y(i), x2, y(i), 1, false); });
+    for (let j = 0; j <= f; j++) r += line(x1, y(j), x2, y(f), j === f ? 3 : 1 + 4 * jlRand(w0(j) + w0(f) + layer), true);
+    return r;
+  };
+  const w0 = i => T[i] + i;
+  // nodes: straight lines only, each token on its own
+  const alone = (x1, x2) => T.map((w, i) => line(x1, y(i), x2, y(i), i === f ? 3 : 1, i === f)).join("");
+  const dots = (x, layer) => T.map((w, i) => [0, 1, 2].map(d => `<circle cx="${x + d * 25}" cy="${y(i)}" r="9" fill="${col(i)}" fill-opacity="${(.15 + .85 * jlRand(w0(i) + layer + d)).toFixed(2)}" stroke="${col(i)}"/>`).join("")).join("");
+  const meet = x => T.map((w, i) => `<rect x="${x - 13}" y="${y(i) - 10}" width="26" height="20" rx="6" fill="#0A0A0F" stroke="${col(i)}" stroke-width="${i === f ? 3 : 1.5}"/>`).join("");
+  if (s >= 1) {
+    o += alone(92, 128);
+    T.forEach((w, i) => {
+      const v = [0, 1, 2].map(d => (jlRand(w + "e" + d) * 2 - 1).toFixed(1).replace("-0.0", "0.0").replace("-", "−")).join("\u00A0\u00A0");
+      o += `<rect x="128" y="${y(i) - 12}" width="112" height="24" rx="6" fill="#0A0A0F" stroke="${col(i)}"/>` + text(184, y(i) + 1, v, "sm");
+    });
+  }
+  if (s >= 2) o += look(240, 305, "a") + meet(318);
+  if (s >= 3) o += alone(331, 411) + dots(420, "b");
+  if (s >= 4) o += look(479, 570, "c") + meet(583);
+  if (s >= 5) o += alone(596, 676) + dots(685, "d");
+  if (s >= 6) o += look(744, 854, "e") + dots(863, "f");
+  // the tokens (on top, clickable)
+  T.forEach((w, i) => {
+    o += `<g class="jl-tok" data-i="${i}" tabindex="0" role="button" aria-label="Token ${i + 1}: ${w}" aria-pressed="${i === f}"><rect x="4" y="${y(i) - 13}" width="88" height="26" rx="6" fill="${i < JL_QUESTION.length ? "#1D1D28" : "#16233D"}" stroke="${col(i)}" stroke-width="${i === f ? 3 : 1}"/>` + text(48, y(i) + 1, w) + "</g>";
+  });
+  // the chances: only the newest token's numbers are used
+  if (s === JL_LAST) {
+    const top = Math.min(y(last) - 48, 330);
+    o += line(922, y(last), 962, top + 50, 3, true) + `<rect x="962" y="${top}" width="154" height="102" rx="10" fill="#16233D" stroke="#3B82F6"/>`;
+    JL_CHANCES[jl.n].forEach((c, i) => {
+      const yy = top + 22 + i * 29;
+      o += text(972, yy, c[0], i ? "sm" : "hd", "start") + `<rect x="1022" y="${yy - 6}" width="${Math.max(3, c[1] * .5)}" height="12" rx="3" fill="${i ? "#4A5162" : "#3B82F6"}"/>` + text(1110, yy, c[1] + "%", "sm", "end");
+    });
+  }
+  byId("jlSvg").innerHTML = o;
+  const end = jl.n === TT_TOKENS.length - 1 && s === JL_LAST;
+  const q = "<b>“" + T[f] + "”</b>";
+  const back = f === 0 ? q + " is the first token, so it can only look at itself." : q + " looks back at the tokens before it and takes in what matters. Thicker line = more attention.";
+  byId("jlStatus").innerHTML = [
+    "The model reads <b>" + T.length + " tokens</b>. " + (jl.n ? "The newest one is <b>“" + T[last] + "”</b>." : "This is your question."),
+    "Each token becomes a <b>list of numbers</b> (its embedding).",
+    "<b>Layer 1, attention.</b> " + back,
+    "<b>Layer 1, nodes.</b> The same nodes work on each token separately: weights, bias, activation. No lines cross here.",
+    "<b>Layer 2, attention.</b> The outputs of layer 1 come in, and the tokens “meet” again. " + (f ? q + " looks back once more." : ""),
+    "<b>Layer 2, nodes.</b> Back to the desk: each token is worked on separately again.",
+    "<b>Many more layers</b> do the same two jobs. Each one adds more meaning to the numbers.",
+    end ? "The top choice is <b>[end]</b>, so the answer is finished: <b>“I am well. How are you?”</b>"
+        : "The newest token’s last numbers become a <b>chance for every possible next token</b>. <b>“" + TT_TOKENS[jl.n].trim() + "”</b> is picked. It joins the list and everything runs again."
+  ][s];
+  byId("jlMeet").classList.toggle("on", s === 2 || s === 4 || s === 6);
+  byId("jlDesk").classList.toggle("on", s === 3 || s === 5 || s === 6);
+  byId("jlNext").textContent = s === JL_LAST && !end ? "Add it" : "Next step";
+  byId("jlNext").disabled = byId("jlToken").disabled = end;
+  byId("jlBack").disabled = jl.n === 0 && s === 0;
+}
+byId("jlNext").addEventListener("click", () => {
+  if (jl.step < JL_LAST) jl.step++; else { jl.n++; jl.step = 0; jl.pick = -1; }
+  jlDraw();
+});
+byId("jlToken").addEventListener("click", () => {
+  if (jl.step === JL_LAST) jl.n++;
+  jl.step = JL_LAST; jl.pick = -1; jlDraw();
+});
+byId("jlBack").addEventListener("click", () => {
+  if (jl.step > 0) jl.step--; else { jl.n--; jl.step = JL_LAST; }
+  jl.pick = -1; jlDraw();
+});
+byId("jlReset").addEventListener("click", () => { jl.n = 0; jl.step = 0; jl.pick = -1; jlDraw(); });
+function jlPick(e) {
+  const g = e.target.closest(".jl-tok"); if (!g) return;
+  jl.pick = +g.dataset.i; jlDraw();
+  byId("jlSvg").querySelector('.jl-tok[data-i="' + jl.pick + '"]').focus({ preventScroll: true });
+}
+byId("jlSvg").addEventListener("click", jlPick);
+byId("jlSvg").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jlPick(e); } });
+jlDraw();
+
+/* ---------- D01-33: AI agent loop ----------
    AG_STEPS: one entry per step. "on" lights the boxes (you, plan, act, check),
    "arcs" lights the arrows (agIn: you → plan, agA1: plan → act, agA2: act → check,
    agA3: check → plan, agOut: check → you), "tool" is shown in the middle of the loop. */

@@ -82,7 +82,7 @@
       text-decoration: none;
       border-bottom: 1px solid var(--border);
       font-size: 16px;
-      line-height: 1.16;
+      line-height: 1.12;
     }
     .side-menu a:hover { background: var(--blue-soft); }
     .side-menu a .no { font-family: var(--mono); font-size: 14px; color: var(--text-muted); padding-top: 2px; }
@@ -758,7 +758,25 @@
     #d01-28 .jl-line { margin: 12px 0 0; font-size: 19px; max-width: none; padding: 10px 16px; }
     #d01-28 .note { margin-top: 10px; max-width: none; }
 
-    /* AI agent loop (D01-34): step text left, loop drawing right */
+    /* Three technical words (D01-29): one card per word, each with a small drawing to play */
+    .tw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    .tw-card { background: var(--background); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .tw-card h3 { margin: 0; font-size: 22px; color: var(--blue-light); }
+    .tw-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .tw-head .btn { white-space: nowrap; }
+    .tw-card p { margin: 0; font-size: 17px; line-height: 1.38; }
+    .tw-card .def { min-height: 70px; }
+    .tw-card svg { display: block; width: 100%; font-family: inherit; }
+    .tw-card svg text { fill: var(--text-muted); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+    .tw-card svg text.hi { fill: var(--text); font-weight: 600; }
+    .tw-card .btn { font-size: 16px; padding: 7px 14px; }
+    .tw-card .say { min-height: 47px; }
+    .tw-card .site { color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 8px; }
+    .tw-card .site b { color: var(--text); }
+    #d01-29 .jl-line { margin: 12px 0 0; font-size: 18px; max-width: none; padding: 9px 16px; }
+    #d01-29 .note { margin-top: 10px; max-width: none; }
+
+    /* AI agent loop (D01-35): step text left, loop drawing right */
     .ag-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; margin-top: 18px; }
     #agLoop { width: 100%; height: auto; max-height: 330px; display: block; }
     #agLoop .ag-arc { fill: none; stroke: #3A3A4E; stroke-width: 4; marker-end: url(#agArrow); transition: stroke .3s; }
@@ -810,7 +828,7 @@
       .tp-layout { grid-template-columns: minmax(0, 1fr); }
       .tp-bar { grid-template-columns: 90px 1fr 48px; font-size: 15px; gap: 6px; }
       .tp-bar .tag, .tp-bar .n { display: none; }
-      .tt-layout, .jl-layout, .qk-layout { grid-template-columns: minmax(0, 1fr); }
+      .tt-layout, .jl-layout, .qk-layout, .tw-grid { grid-template-columns: minmax(0, 1fr); }
       .qk-draw { overflow-x: auto; } .qk-table { min-width: 720px; }
       .tt-table { font-size: 15px; }
       .tt-table td { white-space: pre-wrap; padding: 6px 8px; }
@@ -876,13 +894,14 @@
       <li><a href="#d01-26" data-page="d01-26"><span class="no">D01-26</span><span>Query, key, value</span></a></li>
       <li><a href="#d01-27" data-page="d01-27"><span class="no">D01-27</span><span>Try it: attention in 3D</span></a></li>
       <li><a href="#d01-28" data-page="d01-28"><span class="no">D01-28</span><span>Try it: full journey</span></a></li>
-      <li><a href="#d01-29" data-page="d01-29"><span class="no">D01-29</span><span>Context</span></a></li>
-      <li><a href="#d01-30" data-page="d01-30"><span class="no">D01-30</span><span>Try it: fill the bucket</span></a></li>
-      <li><a href="#d01-31" data-page="d01-31"><span class="no">D01-31</span><span>MCP</span></a></li>
-      <li><a href="#d01-32" data-page="d01-32"><span class="no">D01-32</span><span>Step through: Revit</span></a></li>
-      <li><a href="#d01-33" data-page="d01-33"><span class="no">D01-33</span><span>Skills</span></a></li>
-      <li><a href="#d01-34" data-page="d01-34"><span class="no">D01-34</span><span>AI agents</span></a></li>
-      <li><a href="#d01-35" data-page="d01-35"><span class="no">D01-35</span><span>Recap</span></a></li>
+      <li><a href="#d01-29" data-page="d01-29"><span class="no">D01-29</span><span>Technical words</span></a></li>
+      <li><a href="#d01-30" data-page="d01-30"><span class="no">D01-30</span><span>Context</span></a></li>
+      <li><a href="#d01-31" data-page="d01-31"><span class="no">D01-31</span><span>Try it: fill the bucket</span></a></li>
+      <li><a href="#d01-32" data-page="d01-32"><span class="no">D01-32</span><span>MCP</span></a></li>
+      <li><a href="#d01-33" data-page="d01-33"><span class="no">D01-33</span><span>Step through: Revit</span></a></li>
+      <li><a href="#d01-34" data-page="d01-34"><span class="no">D01-34</span><span>Skills</span></a></li>
+      <li><a href="#d01-35" data-page="d01-35"><span class="no">D01-35</span><span>AI agents</span></a></li>
+      <li><a href="#d01-36" data-page="d01-36"><span class="no">D01-36</span><span>Recap</span></a></li>
     </ol>
   </nav>
 
@@ -930,13 +949,14 @@
         <a class="sheet-card" href="#d01-26"><span class="no">D01-26</span><b>Try it: query, key, value</b><span>How a word finds the words that matter.</span><span class="sec">How an LLM works</span></a>
         <a class="sheet-card" href="#d01-27"><span class="no">D01-27</span><b>Try it: attention in 3D</b><span>Watch attention move the meaning of “it”.</span><span class="sec">How an LLM works</span></a>
         <a class="sheet-card" href="#d01-28"><span class="no">D01-28</span><b>Try it: through the layers</b><span>Follow a sentence, layer by layer.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-29"><span class="no">D01-29</span><b>Context</b><span>The AI's working memory for one chat.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-30"><span class="no">D01-30</span><b>Try it: fill the bucket</b><span>The bucket that spills when a chat gets too long.</span><span class="sec">How an LLM works</span></a>
-        <a class="sheet-card" href="#d01-31"><span class="no">D01-31</span><b>MCP</b><span>The universal plug into Revit and other tools.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-32"><span class="no">D01-32</span><b>Step through: Revit</b><span>Watch the AI check a Revit model.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-33"><span class="no">D01-33</span><b>Skills</b><span>Teach the AI how your office does a job.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-34"><span class="no">D01-34</span><b>AI agents</b><span>An AI that does the whole task in a loop.</span><span class="sec">Where AI runs and connects</span></a>
-        <a class="sheet-card" href="#d01-35"><span class="no">D01-35</span><b>Recap</b><span>Sixteen words to remember.</span><span class="sec">Recap</span></a>
+        <a class="sheet-card" href="#d01-29"><span class="no">D01-29</span><b>Three technical words</b><span>Names for things you already know.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-30"><span class="no">D01-30</span><b>Context</b><span>The AI's working memory for one chat.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-31"><span class="no">D01-31</span><b>Try it: fill the bucket</b><span>The bucket that spills when a chat gets too long.</span><span class="sec">How an LLM works</span></a>
+        <a class="sheet-card" href="#d01-32"><span class="no">D01-32</span><b>MCP</b><span>The universal plug into Revit and other tools.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-33"><span class="no">D01-33</span><b>Step through: Revit</b><span>Watch the AI check a Revit model.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-34"><span class="no">D01-34</span><b>Skills</b><span>Teach the AI how your office does a job.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-35"><span class="no">D01-35</span><b>AI agents</b><span>An AI that does the whole task in a loop.</span><span class="sec">Where AI runs and connects</span></a>
+        <a class="sheet-card" href="#d01-36"><span class="no">D01-36</span><b>Recap</b><span>Sixteen words to remember.</span><span class="sec">Recap</span></a>
       </div>
     </section>
 
@@ -1818,8 +1838,41 @@
       </div>
     </section>
 
-    <!-- ----- D01-29: CONTEXT ----- -->
-    <section class="page" id="d01-29" data-no="D01-29" aria-label="What is context?">
+    <!-- ----- D01-29: THREE TECHNICAL WORDS ----- -->
+    <section class="page" id="d01-29" data-no="D01-29" aria-label="Three technical words">
+      <div>
+        <h2>Three <span class="gradient-text">technical words</span></h2>
+        <p class="muted" style="margin:0;max-width:none">You already know the ideas. These are the names you may hear for them.</p>
+        <div class="tw-grid">
+          <div class="tw-card">
+            <div class="tw-head"><h3>Multilayer perceptron (MLP)</h3><button class="btn primary" id="twMlpGo" type="button">Next layer</button></div>
+            <p class="def"><b>Layers of nodes</b>, where every node connects to every node in the next layer. A perceptron (“per-SEP-tron”) is an early artificial node.</p>
+            <svg id="twMlp" viewBox="0 0 440 190" role="img" aria-label="Four inputs connected to three nodes in layer 1, connected to three nodes in layer 2"></svg>
+            <p class="say" id="twMlpSay" aria-live="polite"></p>
+            <p class="site"><b>On site:</b> it is the “back at your own desk” half of every LLM layer, after the attention meeting.</p>
+          </div>
+          <div class="tw-card">
+            <div class="tw-head"><h3>Backpropagation</h3><button class="btn primary" id="twBackGo" type="button">Next step</button></div>
+            <p class="def">Tracing a mistake <b>back through the layers</b>, to find how much each knob (parameter) caused it. Used only in training.</p>
+            <svg id="twBack" viewBox="0 0 440 190" role="img" aria-label="A small network: the guess goes forward, then the error is traced back"></svg>
+            <p class="say" id="twBackSay" aria-live="polite"></p>
+            <p class="site"><b>On site:</b> a slab is 20 mm too low. You trace it back: formwork, level marking, survey benchmark.</p>
+          </div>
+          <div class="tw-card">
+            <div class="tw-head"><h3>Parallelisation</h3><button class="btn primary" id="twParGo" type="button">Start the race</button></div>
+            <p class="def">Splitting a big job into parts and doing them <b>at the same time</b>. It is why AI runs on GPUs, which have thousands of small cores.</p>
+            <svg id="twPar" viewBox="0 0 440 190" role="img" aria-label="Sixteen calculations done one by one, compared with sixteen done together"></svg>
+            <p class="say" id="twParSay" aria-live="polite"></p>
+            <p class="site"><b>On site:</b> many masons build many walls at once. But the slab still has to wait for its columns.</p>
+          </div>
+        </div>
+        <p class="answer jl-line"><b>In one line:</b> an MLP is layers of connected nodes, backpropagation finds which knobs to correct, and parallelisation does many calculations at once.</p>
+        <p class="note">Simplified: a few nodes and 16 calculations stand in for billions. The line thicknesses are made up.</p>
+      </div>
+    </section>
+
+    <!-- ----- D01-30: CONTEXT ----- -->
+    <section class="page" id="d01-30" data-no="D01-30" aria-label="What is context?">
       <div>
         <h2>What is <span class="gradient-text">context</span>?</h2>
         <p class="definition"><b>Context</b>: everything the AI can see at once in one chat: your messages, its replies, and any files you attach. The <b>context window</b> is the limit on how much that can be, measured in tokens. Think of it as the AI's <b>working memory</b>, or its desk.</p>
@@ -1834,8 +1887,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-30: TRY IT, FILL THE BUCKET ----- -->
-    <section class="page" id="d01-30" data-no="D01-30" aria-label="Try it: fill the bucket">
+    <!-- ----- D01-31: TRY IT, FILL THE BUCKET ----- -->
+    <section class="page" id="d01-31" data-no="D01-31" aria-label="Try it: fill the bucket">
       <div>
         <h2>Try it: fill the <span class="gradient-text">bucket</span></h2>
         <p class="muted" style="margin:0 0 10px">The chat starts with one important fact at the bottom of the bucket. Pour in messages and files, then ask the AI about that fact.</p>
@@ -1861,8 +1914,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-31: MCP ----- -->
-    <section class="page" id="d01-31" data-no="D01-31" aria-label="What is MCP?">
+    <!-- ----- D01-32: MCP ----- -->
+    <section class="page" id="d01-32" data-no="D01-32" aria-label="What is MCP?">
       <div>
         <h2>What is <span class="gradient-text">MCP</span>?</h2>
         <p class="definition"><b>MCP (Model Context Protocol)</b>: a common standard that lets an AI <b>connect to other software</b>, such as Revit, Excel or your project files. Think of it as a <b>universal plug</b>: without it the AI can only talk; with it, the AI can look things up and do work inside your tools.</p>
@@ -1877,8 +1930,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-32: STEP THROUGH, THE AI CHECKS REVIT ----- -->
-    <section class="page" id="d01-32" data-no="D01-32" aria-label="Step through: the AI checks a Revit model">
+    <!-- ----- D01-33: STEP THROUGH, THE AI CHECKS REVIT ----- -->
+    <section class="page" id="d01-33" data-no="D01-33" aria-label="Step through: the AI checks a Revit model">
       <div>
         <h2>Step through: the AI checks a <span class="gradient-text">Revit model</span></h2>
         <div class="journey mcp">
@@ -1917,8 +1970,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-33: SKILLS ----- -->
-    <section class="page" id="d01-33" data-no="D01-33" aria-label="What is a skill?">
+    <!-- ----- D01-34: SKILLS ----- -->
+    <section class="page" id="d01-34" data-no="D01-34" aria-label="What is a skill?">
       <div>
         <h2>What is a <span class="gradient-text">skill</span>?</h2>
         <p class="definition"><b>Skill</b>: a saved “how we do this” guide for the AI. It holds written instructions for one kind of job, plus any templates or examples, and the AI <b>reads it when a task needs it</b>. You write it once; the AI follows it every time.</p>
@@ -1934,8 +1987,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-34: AI AGENTS AND AGENTIC WORKFLOWS ----- -->
-    <section class="page" id="d01-34" data-no="D01-34" aria-label="What is an AI agent?">
+    <!-- ----- D01-35: AI AGENTS AND AGENTIC WORKFLOWS ----- -->
+    <section class="page" id="d01-35" data-no="D01-35" aria-label="What is an AI agent?">
       <div>
         <h2>What is an AI <span class="gradient-text">agent</span>?</h2>
         <p class="definition"><b>AI agent</b>: an AI that doesn’t just answer, it <b>does a task for you</b>. It plans the steps, uses tools, checks the result and keeps going until the job is done. <b>Agentic workflow</b>: that way of working, a loop of <b>plan → act → check → repeat</b>, where the AI decides the next step itself. In a normal chat, <i>you</i> do each step.</p>
@@ -1971,8 +2024,8 @@
       </div>
     </section>
 
-    <!-- ----- D01-35: RECAP ----- -->
-    <section class="page" id="d01-35" data-no="D01-35" aria-label="Recap">
+    <!-- ----- D01-36: RECAP ----- -->
+    <section class="page" id="d01-36" data-no="D01-36" aria-label="Recap">
       <div>
         <p class="section-no">RECAP</p>
         <h2>Sixteen words to <span class="gradient-text">remember</span></h2>
@@ -3667,7 +3720,82 @@ byId("jlSvg").addEventListener("click", jlPick);
 byId("jlSvg").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jlPick(e); } });
 jlDraw();
 
-/* ---------- D01-34: AI agent loop ----------
+/* ---------- D01-29: three technical words ----------
+   Three small drawings: twMlp (layers light up), twBack (guess, check, trace back,
+   turn the knobs) and twPar (a race: one by one against all together). */
+const TW_MLP = [
+  "Four inputs go in.",
+  "<b>Layer 1:</b> every node reads all four inputs.",
+  "<b>Layer 2:</b> every node reads all the outputs of layer 1. Two layers of nodes: a small MLP."
+];
+const TW_BACK = [
+  "Example: “The beam is made of reinforced ___”",
+  "<b>1. Guess.</b> The example goes forward. The model says “steel”.",
+  "<b>2. Check.</b> The right word is “concrete”, so there is an error.",
+  "<b>3. Backpropagation.</b> The error is traced back. Thicker line = bigger share of the mistake.",
+  "<b>4. Turn the knobs.</b> Each one moves a little, so “concrete” is more likely next time."
+];
+const TW_JOBS = 16;
+let twMlpStep = 0, twBackStep = 0, twParDone = 0, twParTimer = null;
+/* draws a network. counts = nodes per column, lineStyle and nodeOn decide how each part looks */
+function twNet(counts, xs, lineStyle, nodeOn, on) {
+  const y = (c, i) => 104 + (i - (counts[c] - 1) / 2) * 42;
+  let o = "", n = 0;
+  for (let c = 1; c < counts.length; c++)
+    for (let i = 0; i < counts[c - 1]; i++)
+      for (let j = 0; j < counts[c]; j++) {
+        const s = lineStyle(c, n++);
+        o += `<line x1="${xs[c - 1] + 13}" y1="${y(c - 1, i)}" x2="${xs[c] - 13}" y2="${y(c, j)}" stroke="${s[0]}" stroke-width="${s[1]}"/>`;
+        if (s[2]) o += `<circle cx="${xs[c - 1] + (xs[c] - xs[c - 1]) * .3}" cy="${y(c - 1, i) + (y(c, j) - y(c - 1, i)) * .3}" r="4.5" fill="#F59E0B"/>`;
+      }
+  counts.forEach((k, c) => { for (let i = 0; i < k; i++) o += `<circle cx="${xs[c]}" cy="${y(c, i)}" r="13" fill="${nodeOn(c) ? on : "#14141C"}" stroke="${nodeOn(c) ? on : "#7C8597"}" stroke-width="1.5"/>`; });
+  return o;
+}
+function twMlpDraw() {
+  const s = twMlpStep, xs = [70, 220, 370];
+  byId("twMlp").innerHTML = ["Inputs", "Layer 1", "Layer 2"].map((w, c) => `<text x="${xs[c]}" y="12" class="${c === s ? "hi" : ""}">${w}</text>`).join("") +
+    twNet([4, 3, 3], xs, c => c <= s ? ["#3B82F6", c === s ? 2 : 1.2] : ["#33384A", 1], c => c <= s, "#3B82F6");
+  byId("twMlpSay").innerHTML = TW_MLP[s];
+  byId("twMlpGo").textContent = s === TW_MLP.length - 1 ? "Start again" : "Next layer";
+}
+function twBackDraw() {
+  const s = twBackStep, xs = [40, 150, 260], back = s === 3, fix = s === 4;
+  let o = twNet([3, 3, 3], xs, (c, n) => back ? ["#F59E0B", 1 + (n * 7 % 5) * 1.1] : fix ? ["#4A5162", 1.2, n % 2 === 0] : s ? ["#3B82F6", 1.4] : ["#33384A", 1],
+    () => s > 0, back ? "#F59E0B" : "#3B82F6");
+  const col = s === 2 || back ? "#F59E0B" : s ? "#3B82F6" : "#33384A";
+  o += `<rect x="318" y="84" width="118" height="40" rx="8" fill="#14141C" stroke="${col}" stroke-width="2"/><line x1="273" y1="104" x2="318" y2="104" stroke="${col}" stroke-width="2"/>`;
+  o += `<text x="377" y="105" class="hi">${s === 0 ? "?" : fix ? "concrete ↑" : s === 1 ? "steel" : "steel ✗"}</text>`;
+  if (s === 2 || back) o += '<text x="377" y="143">not “concrete”</text>';
+  o += `<text x="150" y="12" class="${s ? "hi" : ""}">${["Ready", "forward →", "forward →", "← back", "knobs turned a little"][s]}</text>`;
+  byId("twBack").innerHTML = o;
+  byId("twBackSay").innerHTML = TW_BACK[s];
+  byId("twBackGo").textContent = s === TW_BACK.length - 1 ? "Start again" : "Next step";
+}
+function twParDraw() {
+  const d = twParDone;
+  const row = (y0, label, done, steps) => `<text x="0" y="${y0}" class="hi" style="text-anchor:start">${label}</text><text x="440" y="${y0}" style="text-anchor:end">${steps} ${steps === 1 ? "step" : "steps"}</text>` +
+    Array.from({ length: TW_JOBS }, (_, i) => `<rect x="${i * 27.6}" y="${y0 + 16}" width="23" height="40" rx="4" fill="${i < done ? "#3B82F6" : "#14141C"}" stroke="${i < done ? "#60A5FA" : "#4A5162"}"/>`).join("");
+  byId("twPar").innerHTML = row(14, "One at a time", d, d) + row(112, "All together", d ? TW_JOBS : 0, d ? 1 : 0);
+  byId("twParSay").innerHTML = d === 0 ? "The same 16 calculations, done in two ways."
+    : d < TW_JOBS ? "All together: finished in 1 step. One at a time: still working…"
+    : "<b>1 step against 16.</b> It works only when the parts don’t need each other’s answers.";
+  byId("twParGo").textContent = d === TW_JOBS ? "Race again" : "Start the race";
+  byId("twParGo").disabled = twParTimer !== null;
+}
+byId("twMlpGo").onclick = () => { twMlpStep = (twMlpStep + 1) % TW_MLP.length; twMlpDraw(); };
+byId("twBackGo").onclick = () => { twBackStep = (twBackStep + 1) % TW_BACK.length; twBackDraw(); };
+byId("twParGo").onclick = () => {
+  twParDone = 0;
+  twParTimer = setInterval(() => {
+    twParDone++;
+    if (twParDone >= TW_JOBS) { clearInterval(twParTimer); twParTimer = null; }
+    twParDraw();
+  }, 300);
+  twParDraw();
+};
+twMlpDraw(); twBackDraw(); twParDraw();
+
+/* ---------- D01-35: AI agent loop ----------
    AG_STEPS: one entry per step. "on" lights the boxes (you, plan, act, check),
    "arcs" lights the arrows (agIn: you → plan, agA1: plan → act, agA2: act → check,
    agA3: check → plan, agOut: check → you), "tool" is shown in the middle of the loop. */
